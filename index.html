@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <form id="login">
+      <input
+        type="text"
+        id="input-email"
+        placeholder="Digite o email de login: "
+      />
+      <input type="password" id="input-senha" placeholder="Digite a senha: " />
+      <button id="btn-enviar">Login</button>
+    </form>
+    <div id="tentativa"></div>
+    <script>
+      const emailCorreto = "beta@betinha.com";
+      const senhaCorreta = "farmouaura";
+      const loginSucesso = "";
+
+      const inputEmail = document.getElementById("input-email");
+      //                 document.querySelector("#input-email")
+      const inputSenha = document.getElementById("input-senha");
+      //                 document.querySelector("#input-senha")
+      const btnEnviar = document.getElementById("btn-enviar");
+      //                 document.querySelector("#btn-enviar")
+      const tentativa = document.getElementById("tentativa");
+      //                 document.querySelector("#tentativa")
+
+      // para testar se puxou certo, da um console.log na variável e ve se ela puxa alguma coisa que não seja null
+
+      btnEnviar.onclick = () => {
+        fetch("/login/" + inputEmail.value + inputSenha.value).then(
+          (response) => {
+            alert("tentativa realizada com sucesso!");
+            compararCredenciais();
+          },
+        );
+      };
+
+      function compararCredenciais() {
+        fetch("/login").then((response) => {
+          response.json().then((credJson) => {
+            tentativa.innerHTML = credJson.credencial;
+          });
+        });
+      }
+
+      window.onload = compararCredenciais;
+    </script>
+  </body>
+</html>
